@@ -4,7 +4,14 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
+//app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://geserp.netlify.app"
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
